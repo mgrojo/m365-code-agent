@@ -457,7 +457,7 @@ class CopilotBrowser {
   async newChat() {
     await this.connect();
     await this.protectConversationDraft();
-    const name = /^(새 채팅|새 대화|New chat|New conversation)$/i;
+    const name = /^(새로 만들기|New)$/i;
     for (const frame of this.page.frames()) {
       for (const role of ['button', 'link']) {
         for (const button of await frame.getByRole(role, { name }).all()) {
